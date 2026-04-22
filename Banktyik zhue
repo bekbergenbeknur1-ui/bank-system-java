@@ -1,0 +1,77 @@
+// БАЗАЛЫҚ КЛАСС
+class Account {
+    protected double balance;
+
+    public Account(double balance) {
+        this.balance = balance;
+    }
+
+    public void deposit(double amount) {
+        balance += amount;
+        System.out.println("Deposit: +" + amount);
+    }
+
+    public void withdraw(double amount) {
+        if (amount <= balance) {
+            balance -= amount;
+            System.out.println("Withdraw: -" + amount);
+        } else {
+            System.out.println("Not enough balance!");
+        }
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+
+// ЖИНАҚ ШОТЫ
+class SavingsAccount extends Account {
+
+    public SavingsAccount(double balance) {
+        super(balance);
+    }
+
+    @Override
+    public void withdraw(double amount) {
+        if (balance - amount < 1000) {
+            System.out.println("Minimum balance 1000 сақталуы керек!");
+        } else {
+            balance -= amount;
+            System.out.println("Savings Withdraw: -" + amount);
+        }
+    }
+}
+
+// НЕСИЕ ШОТЫ
+class CreditAccount extends Account {
+
+    public CreditAccount(double balance) {
+        super(balance);
+    }
+
+    @Override
+    public void withdraw(double amount) {
+        balance -= amount;
+        System.out.println("Credit Withdraw: -" + amount + " (negative allowed)");
+    }
+}
+
+// MAIN
+public class Main {
+    public static void main(String[] args) {
+
+        Account acc1 = new SavingsAccount(5000);
+        Account acc2 = new CreditAccount(2000);
+
+        System.out.println("=== Savings Account ===");
+        acc1.deposit(1000);
+        acc1.withdraw(4500);
+        System.out.println("Balance: " + acc1.getBalance());
+
+        System.out.println("\n=== Credit Account ===");
+        acc2.withdraw(3000);
+        acc2.deposit(500);
+        System.out.println("Balance: " + acc2.getBalance());
+    }
+}
